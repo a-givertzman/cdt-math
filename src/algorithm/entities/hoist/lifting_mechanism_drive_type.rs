@@ -29,3 +29,11 @@ impl FromStr for LiftingMechanismDriveType {
         }
     }
 }
+//
+//
+impl Default for LiftingMechanismDriveType {
+    fn default() -> Self {
+        LiftingMechanismDriveType::Hd1
+    }
+}
+

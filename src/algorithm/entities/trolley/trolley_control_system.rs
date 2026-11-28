@@ -46,3 +46,10 @@ impl ToString for TrolleyControlSystem {
         }
     }
 }
+//
+//
+impl Default for TrolleyControlSystem {
+    fn default() -> Self {
+        TrolleyControlSystem::VFD
+    }
+}

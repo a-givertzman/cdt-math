@@ -49,3 +49,10 @@ impl ToString for CranePurpose {
         }
     }
 }
+//
+//
+impl Default for CranePurpose {
+    fn default() -> Self {
+        CranePurpose::Industrial
+    }
+}

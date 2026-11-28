@@ -97,3 +97,10 @@ impl ToString for CraneClimaticCategory {
         }
     }
 }
+//
+//
+impl Default for CraneClimaticCategory {
+    fn default() -> Self {
+        CraneClimaticCategory::Y1
+    }
+}

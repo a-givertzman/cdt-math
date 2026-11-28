@@ -61,3 +61,18 @@ impl OverallCraneInitialCtx {
         )
     }
 }
+//
+//
+impl Default for OverallCraneInitialCtx {
+    fn default() -> Self {
+        Self { 
+            crane_span: Default::default(), 
+            left_edge_approach_lifting_device: Default::default(), 
+            right_edge_approach_lifting_device: Default::default(), 
+            vertical_distance_from_crane_rail_to_lifting_device: Default::default(), 
+            maximum_vertical_distance_from_the_crane_rail_to_the_top_of_the_crane: Default::default(), 
+            max_crane_base: Default::default(), 
+            max_width_crane: Default::default() 
+        }
+    }
+}

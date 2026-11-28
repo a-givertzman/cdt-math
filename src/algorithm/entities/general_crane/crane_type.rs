@@ -45,3 +45,10 @@ impl ToString for CraneType {
         }
     }
 }
+//
+//
+impl Default for CraneType {
+    fn default() -> Self {
+        CraneType::Industrial
+    }
+}

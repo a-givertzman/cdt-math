@@ -63,3 +63,10 @@ impl ToString for CraneWindArea {
         }
     }
 }
+//
+//
+impl Default for CraneWindArea {
+    fn default() -> Self {
+        CraneWindArea::O
+    }
+}

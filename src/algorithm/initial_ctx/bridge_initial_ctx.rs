@@ -97,3 +97,22 @@ impl BridgeInitialCtx {
         )
     }
 }
+//
+//
+impl Default for BridgeInitialCtx {
+    fn default() -> Self {
+        Self { 
+            vhmax: Default::default(), 
+            vhcs: Default::default(), 
+            crane_drive_group: Default::default(), 
+            movement_duration: Default::default(), 
+            control_system: Default::default(), 
+            crane_power_system: Default::default(), 
+            drive_system: Default::default(), 
+            drive_diagram: Default::default(), 
+            synchronous_movement: Default::default(), 
+            crane_rail: Default::default(), 
+            rail_length: Default::default() 
+        }
+    }
+}

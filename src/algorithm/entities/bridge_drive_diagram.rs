@@ -42,3 +42,10 @@ impl ToString for BridgeDriveDiagram {
         }
     }
 }
+//
+//
+impl Default for BridgeDriveDiagram {
+    fn default() -> Self {
+        BridgeDriveDiagram::Central
+    }
+}

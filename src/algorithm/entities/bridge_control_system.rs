@@ -46,3 +46,10 @@ impl ToString for BridgeControlSystem {
         }
     }
 }
+//
+//
+impl Default for BridgeControlSystem {
+    fn default() -> Self {
+        BridgeControlSystem::VFD
+    }
+}
