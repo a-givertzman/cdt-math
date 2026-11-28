@@ -60,3 +60,10 @@ impl ToString for CraneDriveGroup {
         }
     }
 }
+//
+//
+impl Default for CraneDriveGroup {
+    fn default() -> Self {
+        CraneDriveGroup::M1
+    }
+}

@@ -46,3 +46,10 @@ impl ToString for HoistControlSystem {
         }
     }
 }
+//
+//
+impl Default for HoistControlSystem {
+    fn default() -> Self {
+        HoistControlSystem::VFD
+    }
+}

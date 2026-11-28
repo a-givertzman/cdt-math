@@ -46,3 +46,10 @@ impl ToString for TrolleyPowerSystem {
         }
     }
 }
+//
+//
+impl Default for TrolleyPowerSystem {
+    fn default() -> Self {
+        TrolleyPowerSystem::Feston
+    }
+}

@@ -29,3 +29,10 @@ impl FromStr for LoadingCombination {
         }
     }
 }
+//
+//
+impl Default for LoadingCombination {
+    fn default() -> Self {
+        LoadingCombination::A1
+    }
+}

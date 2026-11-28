@@ -63,3 +63,17 @@ impl HoistRopeInitialCtx {
         )
     }
 }
+//
+//
+impl Default for HoistRopeInitialCtx {
+    fn default() -> Self {
+        Self { 
+            winding_type: Default::default(), 
+            hoisting_ropes: Default::default(), 
+            rope_type: Default::default(), 
+            rope_diameters: Default::default(), 
+            rope_count: Default::default(), 
+            rope_durability_class: Default::default() 
+        }
+    }
+}

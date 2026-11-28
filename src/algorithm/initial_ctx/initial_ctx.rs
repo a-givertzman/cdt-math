@@ -95,3 +95,25 @@ impl InitialCtx {
         )
     }
 }
+//
+//
+impl Default for InitialCtx {
+    ///
+    /// Default case for easily way testing new algorithms steps
+    /// without adding new config variables
+    fn default() -> Self {
+        Self { 
+            hoist_initial: Default::default(),
+            trolley_initial: Default::default(),
+            bridge_initial: Default::default(),
+            general_crane_initial: Default::default(),
+            overall_crane_initial: Default::default(),
+            hoist_rope_initial: Default::default(),
+            load_comb: Default::default(),
+            lift_class: Default::default(),
+            deflect_blocks_count: Default::default(),
+            hooks: Default::default(),
+            bearings: Default::default()
+        }
+    }
+}

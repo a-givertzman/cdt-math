@@ -27,3 +27,10 @@ impl FromStr for LiftClass {
         }
     }
 }
+//
+//
+impl Default for LiftClass {
+    fn default() -> Self {
+        LiftClass::Hc1
+    }
+}

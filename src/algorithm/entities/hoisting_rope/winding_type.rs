@@ -23,3 +23,10 @@ impl FromStr for WindingType {
         }
     }
 }
+//
+//
+impl Default for WindingType {
+    fn default() -> Self {
+        WindingType::SingleLayer
+    }
+}

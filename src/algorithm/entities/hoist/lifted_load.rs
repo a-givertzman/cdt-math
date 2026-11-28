@@ -43,3 +43,10 @@ impl ToString for LiftedLoad {
         }
     }
 }
+//
+//
+impl Default for LiftedLoad {
+    fn default() -> Self {
+        LiftedLoad::Safe
+    }
+}

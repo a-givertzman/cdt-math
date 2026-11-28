@@ -49,3 +49,10 @@ impl ToString for BasicCraneControl {
         }
     }
 }
+//
+//
+impl Default for BasicCraneControl {
+    fn default() -> Self {
+        BasicCraneControl::CraneCab
+    }
+}

@@ -60,3 +60,10 @@ impl ToString for TrolleyGroup {
         }
     }
 }
+//
+//
+impl Default for TrolleyGroup {
+    fn default() -> Self {
+        TrolleyGroup::M1
+    }
+}

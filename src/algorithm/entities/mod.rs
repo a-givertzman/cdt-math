@@ -14,3 +14,4 @@ pub mod hook;
 pub mod lifting_class;
 pub mod load_class;
 pub mod loading_combination;
+pub mod usage_class;

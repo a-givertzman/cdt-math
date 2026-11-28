@@ -118,3 +118,26 @@ impl GeneralCraneInitialCtx {
         )
     }
 }
+//
+//
+impl Default for GeneralCraneInitialCtx {
+    fn default() -> Self {
+        Self { 
+            r#type: Default::default(), 
+            crane_purpose: Default::default(), 
+            crane_work_area: Default::default(), 
+            explosion_fire_safe_crane_purpose: Default::default(), 
+            marking_of_fire_explosion_hazardous_operating_environment: Default::default(), 
+            crane_duty_class: Default::default(), 
+            crane_climatic_category: Default::default(), 
+            crane_wind_area: Default::default(), 
+            max_use_temperature: Default::default(), 
+            min_use_temperature: Default::default(), 
+            basic_crane_control: Default::default(), 
+            cab_location: Default::default(), 
+            identical_hoists_volume: Default::default(), 
+            max_crane_mass: Default::default(), 
+            max_wheel_load: Default::default() 
+        }
+    }
+}

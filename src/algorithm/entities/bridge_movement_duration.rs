@@ -52,3 +52,10 @@ impl ToString for BridgeMovementDuration {
         }
     }
 }
+//
+//
+impl Default for BridgeMovementDuration {
+    fn default() -> Self {
+        BridgeMovementDuration::D15
+    }
+}

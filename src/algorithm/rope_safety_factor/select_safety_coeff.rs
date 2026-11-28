@@ -65,6 +65,7 @@ impl SelectSafetyCoeff {
                                 HoistGroup::M6 => 5.6,
                                 HoistGroup::M7 => 7.1,
                                 HoistGroup::M8 => 9.0,
+                                HoistGroup::M9 => todo!("Ask Stas"),
                             }
                         }
                         WindingType::MultiLayer => {
@@ -81,13 +82,14 @@ impl SelectSafetyCoeff {
                                         "{}.eval | For multilayer winding for mode `M7` the rope safety factor is unknown",
                                         self.dbg
                                     )))
-                                }
+                                },
                                 HoistGroup::M8 => {
                                     return Err(StrErr(format!(
                                         "{}.eval | For multilayer winding for mode `M8` the rope safety factor is unknown",
                                         self.dbg
                                     )))
-                                }
+                                },
+                                HoistGroup::M9 => todo!("Ask Stas"),
                             }
                         }
                     }

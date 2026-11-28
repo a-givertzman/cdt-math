@@ -42,3 +42,10 @@ impl ToString for BridgeDriveSystem {
         }
     }
 }
+//
+//
+impl Default for BridgeDriveSystem {
+    fn default() -> Self {
+        BridgeDriveSystem::DetailedBridgeDrive
+    }
+}

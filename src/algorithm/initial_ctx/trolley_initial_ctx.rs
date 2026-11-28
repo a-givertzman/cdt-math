@@ -59,3 +59,16 @@ impl TrolleyInitialCtx {
         )
     }
 }
+//
+//
+impl Default for TrolleyInitialCtx {
+    fn default() -> Self {
+        Self { 
+            vhmax: Default::default(), 
+            vhcs: Default::default(), 
+            group: Default::default(), 
+            control_system: Default::default(), 
+            power_system: Default::default() 
+        }
+    }
+}

@@ -25,3 +25,10 @@ impl FromStr for CraneWorkArea {
         }
     }
 }
+//
+//
+impl Default for CraneWorkArea {
+    fn default() -> Self {
+        CraneWorkArea::Default
+    }
+}

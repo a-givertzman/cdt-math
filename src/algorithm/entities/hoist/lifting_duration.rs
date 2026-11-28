@@ -53,3 +53,10 @@ impl ToString for LiftingDuration {
         }
     }
 }
+//
+//
+impl Default for LiftingDuration {
+    fn default() -> Self {
+        LiftingDuration::D15
+    }
+}

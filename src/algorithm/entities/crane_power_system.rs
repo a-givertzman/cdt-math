@@ -48,3 +48,10 @@ impl ToString for CranePowerSystem {
         }
     }
 }
+//
+//
+impl Default for CranePowerSystem {
+    fn default() -> Self {
+        CranePowerSystem::Feston
+    }
+}

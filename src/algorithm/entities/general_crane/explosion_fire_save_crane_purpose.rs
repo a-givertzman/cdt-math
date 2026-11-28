@@ -43,3 +43,10 @@ impl ToString for ExplosionFireSaveCranePurpose {
         }
     }
 }
+//
+//
+impl Default for ExplosionFireSaveCranePurpose {
+    fn default() -> Self {
+        ExplosionFireSaveCranePurpose::Industrial
+    }
+}

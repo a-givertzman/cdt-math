@@ -73,3 +73,10 @@ impl ToString for CraneDutyClass {
         }
     }
 }
+//
+//
+impl Default for CraneDutyClass {
+    fn default() -> Self {
+        CraneDutyClass::A0
+    }
+}

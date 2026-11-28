@@ -51,7 +51,7 @@ impl HoistInitialCtx {
         Ok(
             Self {
                 load: serde_json::from_value::<f64>(
-                    storage_initial_data.load("test.user_characteristics.load")?,
+                    storage_initial_data.load("test.user_characteristics.loading_capacity")?,
                 )
                 .map_err(|err| StrErr(format!("{}.new | Error {:?}", dbg, err)))?,
                 lifting_height: serde_json::from_value::<f64>(
@@ -71,7 +71,7 @@ impl HoistInitialCtx {
                 )
                 .map_err(|err| StrErr(format!("{}.new | Error {:?}", dbg, err)))?,
                 group: serde_json::from_value::<HoistGroup>(
-                    storage_initial_data.load("test.user_characteristics.hoist_group")?,
+                    storage_initial_data.load("test.user_characteristics.mechanism_work_type")?,
                 )
                 .map_err(|err| StrErr(format!("{}.new | Error {:?}", dbg, err)))?,
                 lifting_duration: serde_json::from_value::<LiftingDuration>(
@@ -92,5 +92,23 @@ impl HoistInitialCtx {
                 .map_err(|err| StrErr(format!("{}.new | Error {:?}", dbg, err)))?,
             }
         )
+    }
+}
+//
+//
+impl Default for HoistInitialCtx {
+    fn default() -> Self {
+        Self { 
+            load: Default::default(), 
+            lifting_height: Default::default(),
+            lifting_device: Default::default(), 
+            vhmax: Default::default(), 
+            vhcs: Default::default(), 
+            group: Default::default(), 
+            lifting_duration: Default::default(), 
+            control_system: Default::default(), 
+            driver_type: Default::default(), 
+            lifted_load: Default::default() 
+        }
     }
 }

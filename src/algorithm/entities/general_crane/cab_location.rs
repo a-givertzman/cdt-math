@@ -49,3 +49,10 @@ impl ToString for CabLocation {
         }
     }
 }
+//
+//
+impl Default for CabLocation {
+    fn default() -> Self {
+        CabLocation::BridgeEdge
+    }
+}
