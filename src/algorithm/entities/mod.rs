@@ -12,4 +12,5 @@ pub mod crane_drive_group;
 pub mod crane_power_system;
 pub mod hook;
 pub mod lifting_class;
+pub mod load_class;
 pub mod loading_combination;

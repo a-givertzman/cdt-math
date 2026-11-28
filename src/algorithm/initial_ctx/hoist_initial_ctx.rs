@@ -39,7 +39,6 @@ pub struct HoistInitialCtx {
     pub driver_type: LiftingMechanismDriveType,
     /// type of [lifted load](design/docs/algorithm_single_ginger_overhead_crane/part01_initialization/chapter01_initialData/chapter01_initialData.md)
     pub lifted_load: LiftedLoad,
-    
 } 
 //
 //
