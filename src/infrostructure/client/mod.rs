@@ -142,7 +142,43 @@
 //!     "error": "Error Id"
 //! }
 //! ```
+//! ## ChooseUserHoistMechanism Request
+//! 
+//! Ascs user for choosing hoisting mechanism from filtered vector
+//! 
+//! - Cot::Req
+//! 
+//! ```json
+//! {
+//!     "req-name": "ChooseUserHoistMechanism",
+//!     "variant": [
+//!                     HoistMechanism{
+//!                     },
+//!                     HoistMechanism{
+//!                     },
+//!                ]
+//! }
+//! ```
+//! 
+//! - Cot::ReqCon
+//! 
+//! ```json
+//! {
+//!     "req-name": "ChooseUserHoistMechanism",
+//!     "selection": "Selected Variant Id"
+//! }
+//! ```
+//! 
+//! - Cot::ReqErr
+//! 
+//! ```json
+//! {
+//!     "req-name": "ChooseUserHoistMechanism",
+//!     "error": "Error Id"
+//! }
+//! ```
 pub mod change_hoisting_tackle;
+pub mod choose_hoist_mechanism;
 pub mod choose_hoisting_rope;
 pub mod choose_user_bearing;
 pub mod choose_user_hook;

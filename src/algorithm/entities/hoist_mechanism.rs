@@ -2,28 +2,28 @@ use serde::{Deserialize, Serialize};
 use crate::algorithm::entities::hoist::hoist_group::HoistGroup;
 ///
 /// Represents a [hoist mechanism](docs/catalogsPurchasedEquipment.xlsx) with technical specifications and load capacities.
-#[derive(Serialize, Deserialize, Debug, Clone, Default)]
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 pub struct HoistMechanism {
     /// Hoist type / model name
-    name: String,
+    pub name: String,
     /// Lifting capacity
-    capacity: f64,
+    pub capacity: f64,
     /// Operating duty group
-    work_duty: HoistGroup,
+    pub work_duty: HoistGroup,
     /// Rope reeving ratio / number of falls
-    rope_reeving: f64,
+    pub rope_reeving: f64,
     /// Lifting height
-    lifting_height: f64,
+    pub lifting_height: f64,
     /// Lifting speed
-    v_lifting: f64,
+    pub v_lifting: f64,
     /// Travelling speed
-    v_travelling: f64,
+    pub v_travelling: f64,
     /// Rated supply voltage
-    u: f64,
+    pub u: f64,
     /// Power supply frequency
-    f: f64,
+    pub f: f64,
     /// Rated power
-    p: f64,
+    pub p: f64,
     /// Rated current
-    i: f64,
+    pub i: f64,
 }

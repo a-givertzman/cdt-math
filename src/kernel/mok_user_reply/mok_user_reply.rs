@@ -21,33 +21,26 @@ use serde::Serialize;
 use tokio::task::JoinHandle;
 use crate::{
     algorithm::entities::{
-        bearing::Bearing, hoisting_rope::{
+        bearing::Bearing, hoist::hoist_group::HoistGroup, hoist_mechanism::HoistMechanism, hoisting_rope::{
             hoisting_rope::HoistingRope, 
             rope_durability_class::RopeDurabilityClass, 
             rope_type::RopeType
-        },
-        hook::HookBlock,
-    }, 
-    infrostructure::client::{
+        }, hook::HookBlock,
+    }, infrostructure::client::{
         change_hoisting_tackle::{
             ChangeHoistingTackleQuery, 
             ChangeHoistingTackleReply
-        },
-        choose_hoisting_rope::{
+        }, choose_hoist_mechanism::{ChooseHoistMechanismQuery, ChooseHoistMechanismReply}, choose_hoisting_rope::{
             ChooseHoistingRopeQuery, 
             ChooseHoistingRopeReply
-        },
-        choose_user_bearing::{
+        }, choose_user_bearing::{
             ChooseUserBearingQuery, 
             ChooseUserBearingReply
-        },
-        choose_user_hook::{
+        }, choose_user_hook::{
             ChooseUserHookQuery, 
             ChooseUserHookReply
-        },
-        query::Query
-    },
-    kernel::sync::link::Link,
+        }, query::Query
+    }, kernel::sync::link::Link,
 };
 ///
 /// Struct to imitate user's answer's
@@ -159,6 +152,21 @@ impl MokUserReply {
                         let reply = ChangeHoistingTackleReply::new(1);
                         build_reply(&dbg, txid, &name, reply)
                     }
+                    Query::ChooseUserHoistMechanism(query) => {
+                        let _query: ChooseHoistMechanismQuery = query;
+                        let reply = ChooseHoistMechanismReply::new(
+                            HoistMechanism { 
+                                name: "H1".to_string(), 
+                                capacity: 5.0, 
+                                work_duty: HoistGroup::M3, 
+                                rope_reeving: 12.0, 
+                                lifting_height: 8.0, 
+                                v_lifting: 2.0, 
+                                ..Default::default()
+                            }
+                        );
+                        build_reply(&dbg, txid, &name, reply)                       
+                    },
                 }
                 Err(err) => {
                     log::warn!("{}.listen | Deserialize error {:?} in {:#?}", dbg, err, query);
