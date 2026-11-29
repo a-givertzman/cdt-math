@@ -10,6 +10,7 @@ pub mod bridge_drive_system;
 pub mod bridge_movement_duration;
 pub mod crane_drive_group;
 pub mod crane_power_system;
+pub mod hoist_mechanism;
 pub mod hook;
 pub mod lifting_class;
 pub mod load_class;
