@@ -2,7 +2,7 @@ use sal_sync::services::entity::error::str_err::StrErr;
 use crate::{
     algorithm::{
         entities::{
-            bearing::Bearing, hoist_mechanism::HoistMechanism, hook::HookBlock, lifting_class::LiftClass, loading_combination::LoadingCombination,
+            bearing::Bearing, hoist_mechanism::HoistMechanism, hook::HookBlock, lifting_class::LiftClass, loading_combination::LoadingCombination, span_girder::SpanGirder,
         }, initial_ctx::{
             bridge_initial_ctx::BridgeInitialCtx,
             general_crane_initial_ctx::GeneralCraneInitialCtx,
@@ -45,6 +45,8 @@ pub struct InitialCtx {
     pub bearings: Vec<Bearing>,
     /// vector of data base hoist mechanisms
     pub hoist_mechanisms: Vec<HoistMechanism>,
+    /// vector of data base span girders
+    pub span_girders: Vec<SpanGirder>,
 } 
 //
 //
@@ -92,6 +94,10 @@ impl InitialCtx {
                     storage_initial_data.load("test.constructions.hoist_mechanisms")?,
                 )
                 .map_err(|err| StrErr(format!("{}.new | Error {:?}", dbg, err)))?,
+                span_girders: serde_json::from_value::<Vec<SpanGirder>>(
+                    storage_initial_data.load("test.constructions.span_girder")?,
+                )
+                .map_err(|err| StrErr(format!("{}.new | Error {:?}", dbg, err)))?,
             }
         )
     }
@@ -116,6 +122,7 @@ impl Default for InitialCtx {
             hooks: Default::default(),
             bearings: Default::default(),
             hoist_mechanisms: Default::default(),
+            span_girders: Default::default(),
         }
     }
 }

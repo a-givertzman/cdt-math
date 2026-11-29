@@ -1,11 +1,12 @@
 use sal_sync::services::entity::{dbg_id::DbgId, error::str_err::StrErr};
-use crate::kernel::storage::storage::Storage;
+use crate::{algorithm::entities::span_girder::RidePlatform, kernel::storage::storage::Storage};
 ///
 /// Storage of [the overall crane initial data](design\docs\algorithm_single_ginger_overhead_crane\part01_initialization\chapter01_initialData\chapter01_initialData.md)
 #[derive(Debug, Clone)]
 pub struct OverallCraneInitialCtx {
     /// [crane span](design/docs/algorithm_single_ginger_overhead_crane/part01_initialization/chapter01_initialData/chapter01_initialData.md)
     pub crane_span: f64,
+    pub ride_flatform: RidePlatform,
     /// [left edge approach lifting device](design/docs/algorithm_single_ginger_overhead_crane/part01_initialization/chapter01_initialData/chapter01_initialData.md)
     pub left_edge_approach_lifting_device: Option<f64>,
     /// [right edge approach lifting device](design/docs/algorithm_single_ginger_overhead_crane/part01_initialization/chapter01_initialData/chapter01_initialData.md)
@@ -57,6 +58,10 @@ impl OverallCraneInitialCtx {
                     storage_initial_data.load("test.user_characteristics.max_width_crane")?,
                 )
                 .map_err(|err| StrErr(format!("{}.new | Error {:?}", dbg, err)))?,
+                ride_flatform: serde_json::from_value::<RidePlatform>(
+                    storage_initial_data.load("test.user_characteristics.span_ride_platform")?,
+                )
+                .map_err(|err| StrErr(format!("{}.new | Error {:?}", dbg, err)))?,
             }
         )
     }
@@ -72,7 +77,8 @@ impl Default for OverallCraneInitialCtx {
             vertical_distance_from_crane_rail_to_lifting_device: Default::default(), 
             maximum_vertical_distance_from_the_crane_rail_to_the_top_of_the_crane: Default::default(), 
             max_crane_base: Default::default(), 
-            max_width_crane: Default::default() 
+            max_width_crane: Default::default(),
+            ride_flatform: Default::default(),
         }
     }
 }

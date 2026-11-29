@@ -19,4 +19,5 @@ pub mod rope_count;
 pub mod rope_effort;
 pub mod rope_safety_factor;
 pub mod select_betta_phi;
+pub mod span_girder_filter;
 pub mod usage_class;
