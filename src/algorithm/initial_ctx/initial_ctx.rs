@@ -2,12 +2,8 @@ use sal_sync::services::entity::error::str_err::StrErr;
 use crate::{
     algorithm::{
         entities::{
-            bearing::Bearing,
-            hook::HookBlock,
-            lifting_class::LiftClass,
-            loading_combination::LoadingCombination,
-        }, 
-        initial_ctx::{
+            bearing::Bearing, hoist_mechanism::HoistMechanism, hook::HookBlock, lifting_class::LiftClass, loading_combination::LoadingCombination,
+        }, initial_ctx::{
             bridge_initial_ctx::BridgeInitialCtx,
             general_crane_initial_ctx::GeneralCraneInitialCtx,
             hoist_initial_ctx::HoistInitialCtx,
@@ -15,8 +11,7 @@ use crate::{
             overall_crane_initial_ctx::OverallCraneInitialCtx,
             trolley_initial_ctx::TrolleyInitialCtx
         }
-    }, 
-    kernel::{
+    }, kernel::{
         dbgid::dbgid::DbgId, 
         storage::storage::Storage, 
     },
@@ -48,6 +43,8 @@ pub struct InitialCtx {
     pub hooks: Vec<HookBlock>,
     /// vector of data base bearings
     pub bearings: Vec<Bearing>,
+    /// vector of data base hoist mechanisms
+    pub hoist_mechanisms: Vec<HoistMechanism>,
 } 
 //
 //
@@ -91,6 +88,10 @@ impl InitialCtx {
                     storage_initial_data.load("test.user_characteristics.deflection_blocks_count")?,
                 )
                 .map_err(|err| StrErr(format!("{}.new | Error {:?}", dbg, err)))?,
+                hoist_mechanisms: serde_json::from_value::<Vec<HoistMechanism>>(
+                    storage_initial_data.load("test.constructions.hoist_mechanisms")?,
+                )
+                .map_err(|err| StrErr(format!("{}.new | Error {:?}", dbg, err)))?,
             }
         )
     }
@@ -113,7 +114,8 @@ impl Default for InitialCtx {
             lift_class: Default::default(),
             deflect_blocks_count: Default::default(),
             hooks: Default::default(),
-            bearings: Default::default()
+            bearings: Default::default(),
+            hoist_mechanisms: Default::default(),
         }
     }
 }

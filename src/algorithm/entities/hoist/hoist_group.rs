@@ -6,7 +6,7 @@ use serde::{
 use std::str::FromStr;
 ///
 /// Represents [mechanism work types](design/docs/algorithm_single_ginger_overhead_crane/part01_initialization/chapter01_initialData/chapter01_initialData.md)
-#[derive(Debug, Clone, Copy, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, Serialize, Deserialize,  PartialEq, Eq, PartialOrd, Ord)]
 pub enum HoistGroup {
     M1,
     M2,

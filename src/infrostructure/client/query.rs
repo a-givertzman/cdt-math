@@ -1,3 +1,5 @@
+use crate::infrostructure::client::choose_hoist_mechanism::ChooseHoistMechanismQuery;
+
 use super::{
     change_hoisting_tackle::ChangeHoistingTackleQuery,
     choose_hoisting_rope::ChooseHoistingRopeQuery, choose_user_bearing::ChooseUserBearingQuery,
@@ -20,4 +22,7 @@ pub enum Query {
     ///
     /// Request for changing hoisting tackle
     ChangeHoistingTackle(ChangeHoistingTackleQuery),
+    ///
+    /// Request for choosing hoisting mechanism from filtered
+    ChooseUserHoistMechanism(ChooseHoistMechanismQuery),
 }
