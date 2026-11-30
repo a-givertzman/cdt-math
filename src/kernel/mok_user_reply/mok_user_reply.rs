@@ -26,6 +26,10 @@ use crate::{
             rope_durability_class::RopeDurabilityClass, 
             rope_type::RopeType
         }, hook::HookBlock,
+        span_girder::{ 
+            SpanGirder,
+            RidePlatform,
+        },
     }, infrostructure::client::{
         change_hoisting_tackle::{
             ChangeHoistingTackleQuery, 
@@ -39,7 +43,12 @@ use crate::{
         }, choose_user_hook::{
             ChooseUserHookQuery, 
             ChooseUserHookReply
-        }, query::Query
+        }, 
+        choose_span_girder::{
+            ChooseSpanGirderQuery,
+            ChooseSpanGirderReply
+        },
+        query::Query
     }, kernel::sync::link::Link,
 };
 ///
@@ -163,6 +172,20 @@ impl MokUserReply {
                                 lifting_height: 8.0, 
                                 v_lifting: 2.0, 
                                 ..Default::default()
+                            }
+                        );
+                        build_reply(&dbg, txid, &name, reply)                       
+                    },
+                    Query::ChooseUserSpanGirder(query) => {
+                        let _query: ChooseSpanGirderQuery = query;
+                        let reply = ChooseSpanGirderReply::new(
+                            SpanGirder {
+                                name: "G1".to_string(),
+                                capacity: 5.0,
+                                span_length: 16.5,
+                                lifting_height: 12.0,
+                                v_lifting: 8.0,
+                                ride_platform: RidePlatform::Pharallel,
                             }
                         );
                         build_reply(&dbg, txid, &name, reply)                       

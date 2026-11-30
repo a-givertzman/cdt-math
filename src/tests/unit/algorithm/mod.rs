@@ -14,4 +14,5 @@ mod rope_effort_test;
 mod safety_factor_test;
 mod select_betta_phi_test;
 mod select_safety_coeff_test;
+mod span_girder_filter_test;
 mod usage_class_test;

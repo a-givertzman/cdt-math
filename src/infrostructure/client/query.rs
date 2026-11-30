@@ -2,8 +2,10 @@ use crate::infrostructure::client::choose_hoist_mechanism::ChooseHoistMechanismQ
 
 use super::{
     change_hoisting_tackle::ChangeHoistingTackleQuery,
-    choose_hoisting_rope::ChooseHoistingRopeQuery, choose_user_bearing::ChooseUserBearingQuery,
+    choose_hoisting_rope::ChooseHoistingRopeQuery, 
+    choose_user_bearing::ChooseUserBearingQuery,
     choose_user_hook::ChooseUserHookQuery,
+    choose_span_girder::ChooseSpanGirderQuery,
 };
 use serde::{Deserialize, Serialize};
 ///
@@ -25,4 +27,7 @@ pub enum Query {
     ///
     /// Request for choosing hoisting mechanism from filtered
     ChooseUserHoistMechanism(ChooseHoistMechanismQuery),
+    ///
+    /// Request for choosing span girder from filtered
+    ChooseUserSpanGirder(ChooseSpanGirderQuery),
 }

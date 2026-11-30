@@ -15,7 +15,7 @@ impl Default for RidePlatform {
 }
 ///
 /// Represents a [span girder](https://github.com/a-givertzman/cdt-math/blob/Docs-metal-construction/design/docs/algorithm_single_ginder_overhead_crane/part03_metal_construction/chapter01_span_girder.md) with technical specifications and load capacities.
-#[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
+#[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Default)]
 pub struct SpanGirder {
     pub name: String,
     pub capacity: f64,

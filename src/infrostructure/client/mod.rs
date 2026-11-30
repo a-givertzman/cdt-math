@@ -177,9 +177,44 @@
 //!     "error": "Error Id"
 //! }
 //! ```
+//! //! ## ChooseUserSpanGirder Request
+//! 
+//! Ascs user for choosing span girder from filtered vector
+//! 
+//! - Cot::Req
+//! 
+//! ```json
+//! {
+//!     "req-name": "ChooseUserSpanGirder",
+//!     "variant": [
+//!                     SpanGirder{
+//!                     },
+//!                     SpanGirder{
+//!                     },
+//!                ]
+//! }
+//! ```
+//! 
+//! - Cot::ReqCon
+//! 
+//! ```json
+//! {
+//!     "req-name": "ChooseUserSpanGirder",
+//!     "selection": "Selected Variant Id"
+//! }
+//! ```
+//! 
+//! - Cot::ReqErr
+//! 
+//! ```json
+//! {
+//!     "req-name": "ChooseUserSpanGirder",
+//!     "error": "Error Id"
+//! }
 pub mod change_hoisting_tackle;
 pub mod choose_hoist_mechanism;
 pub mod choose_hoisting_rope;
+pub mod choose_span_girder;
 pub mod choose_user_bearing;
 pub mod choose_user_hook;
 pub mod query;
